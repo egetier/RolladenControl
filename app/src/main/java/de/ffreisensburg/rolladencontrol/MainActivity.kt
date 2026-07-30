@@ -15,6 +15,8 @@ import androidx.compose.material3.Text
 
 import androidx.compose.runtime.Composable
 
+import de.ffreisensburg.rolladencontrol.ui.dashboard.DashboardScreen
+
 
 
 class MainActivity :
@@ -60,11 +62,6 @@ class MainActivity :
 fun RolladenControlApp(){
 
 
-    Text(
-
-        text =
-        "RolladenControl startet"
-
-    )
+DashboardScreen()
 
 }
