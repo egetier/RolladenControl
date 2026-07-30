@@ -1,102 +1,45 @@
 package de.ffreisensburg.rolladencontrol.repository
 
-
 import de.ffreisensburg.rolladencontrol.model.*
 import de.ffreisensburg.rolladencontrol.network.ShellyClient
+import javax.inject.Inject
+import javax.inject.Singleton
 
-
-
-class ShellyRepository(
-
-    val client:
-    ShellyClient = ShellyClient()
-
-){
-
-
+@Singleton
+class ShellyRepository @Inject constructor(
+    private val client: ShellyClient
+) {
 
     suspend fun open(
-        device:ShellyDevice
-    ):Boolean {
-
-
-        return client.open(
-            device.ipAddress
-        )
-
-
+        device: ShellyDevice
+    ): Boolean {
+        return client.open(device.ipAddress)
     }
-
-
-
 
     suspend fun close(
-        device:ShellyDevice
-    ):Boolean {
-
-
-        return client.close(
-            device.ipAddress
-        )
-
-
+        device: ShellyDevice
+    ): Boolean {
+        return client.close(device.ipAddress)
     }
-
-
-
 
     suspend fun stop(
-        device:ShellyDevice
-    ):Boolean {
-
-
-        return client.stop(
-            device.ipAddress
-        )
-
-
+        device: ShellyDevice
+    ): Boolean {
+        return client.stop(device.ipAddress)
     }
-
-
-
-
 
     suspend fun getStatus(
+        device: ShellyDevice
+    ): CoverStatus {
 
-        device:ShellyDevice
+        val result = client.getStatus(device.ipAddress)
 
-    ):CoverStatus {
-
-
-        val result =
-            client.getStatus(
-                device.ipAddress
-            )
-
-
-        return if(
-            result.isSuccess
-        ){
-
-
+        return if (result.isSuccess) {
             ShellyStatusParser.parse(
-                result.getOrNull()
-                    ?: ""
+                result.getOrNull() ?: ""
             )
-
-
-        }
-        else {
-
-
+        } else {
             CoverStatus.UNKNOWN
-
-
         }
-
-
     }
-
-
-
 }
