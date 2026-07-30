@@ -1,6 +1,6 @@
 package de.ffreisensburg.rolladencontrol.ui.dashboard
 
-
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,10 +15,8 @@ import de.ffreisensburg.rolladencontrol.model.*
 
 @Composable
 fun DashboardScreen(
-    viewModel: DashboardViewModel =
-        DashboardViewModel()
-)
-{
+    viewModel: DashboardViewModel = hiltViewModel()
+) {
 
 
     var position by remember {

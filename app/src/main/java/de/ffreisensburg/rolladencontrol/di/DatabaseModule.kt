@@ -1,4 +1,4 @@
-package de.deinpackage.rolladencontrol.di
+package de.ffreisensburg.rolladencontrol.di
 
 import android.content.Context
 import androidx.room.Room
@@ -7,8 +7,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import de.deinpackage.rolladencontrol.data.database.AppDatabase
-import de.deinpackage.rolladencontrol.data.database.ShellyDao
+import de.ffreisensburg.rolladencontrol.database.AppDatabase
+import de.ffreisensburg.rolladencontrol.database.ShellyDao
 import javax.inject.Singleton
 
 @Module
