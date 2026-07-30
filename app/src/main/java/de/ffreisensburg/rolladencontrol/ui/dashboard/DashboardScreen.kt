@@ -7,13 +7,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import de.ffreisensburg.rolladencontrol.viewmodel.DashboardViewModel
 
 import de.ffreisensburg.rolladencontrol.model.*
 
 
 
 @Composable
-fun DashboardScreen(){
+fun DashboardScreen(
+    viewModel: DashboardViewModel =
+        DashboardViewModel()
+)
+{
 
 
     var position by remember {
@@ -126,6 +131,8 @@ fun DashboardScreen(){
                     Button(
 
                         onClick = {
+viewModel.open()
+
 
                         }
 
@@ -146,6 +153,7 @@ fun DashboardScreen(){
                     Button(
 
                         onClick = {
+viewModel.stop()
 
                         }
 
@@ -166,6 +174,7 @@ fun DashboardScreen(){
                     Button(
 
                         onClick = {
+viewModel.close()
 
                         }
 
@@ -193,10 +202,13 @@ fun DashboardScreen(){
 
                     onValueChange = {
 
-                        position =
-                            it
+    position = it
 
-                    },
+    viewModel.moveTo(
+        it.toInt()
+    )
+
+},
 
                     valueRange =
                     0f..100f

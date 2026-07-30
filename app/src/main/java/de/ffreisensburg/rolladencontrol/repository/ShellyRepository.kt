@@ -8,10 +8,8 @@ import de.ffreisensburg.rolladencontrol.network.ShellyClient
 
 class ShellyRepository(
 
-
-    private val client:
+    val client:
     ShellyClient = ShellyClient()
-
 
 ){
 
