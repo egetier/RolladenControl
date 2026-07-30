@@ -93,6 +93,88 @@ class ShellyClient {
         sendCommand(
             "http://$ip/rpc/Cover.GoToPosition?id=0&pos=$position"
         )
+suspend fun getStatus(
 
+    ip:String
+
+):Result<String> {
+
+
+    return withContext(
+        Dispatchers.IO
+    ){
+
+
+        try {
+
+
+            val request =
+                Request.Builder()
+
+                    .url(
+                        "http://$ip/rpc/Cover.GetStatus?id=0"
+                    )
+
+                    .build()
+
+
+
+            val response =
+                HttpClient.client
+
+                    .newCall(request)
+
+                    .execute()
+
+
+
+            val body =
+                response.body
+                    ?.string()
+
+
+
+            if(
+                response.isSuccessful
+                &&
+                body != null
+            ){
+
+                Result.success(
+                    body
+                )
+
+            }
+            else {
+
+
+                Result.failure(
+                    Exception(
+                        "HTTP Fehler"
+                    )
+                )
+
+            }
+
+
+
+        }
+        catch(
+            e:Exception
+        ){
+
+
+            Result.failure(
+                e
+            )
+
+
+        }
+
+
+    }
+
+
+}
 
 }
